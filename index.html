@@ -86,7 +86,12 @@ body.over .drop{border-color:var(--coral);transform:scale(1.01)}
 .done{margin-top:22px;background:var(--card);border:3px solid var(--sun);border-radius:22px;padding:22px;text-align:center}
 .done .big{font-size:44px;font-weight:800;line-height:1.05;margin:4px 0}
 .done p{margin:4px 0;color:var(--mute)}
-.dl{display:inline-block;margin-top:14px;background:var(--ink);color:var(--bg);border:0;border-radius:999px;padding:14px 30px;font-size:18px;font-weight:600;min-height:48px}
+.acts{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:14px}
+.drag{display:flex;align-items:center;gap:12px;margin:14px auto 0;max-width:360px;border:2px dashed var(--line);border-radius:14px;padding:10px 14px;cursor:grab;text-align:start;color:var(--mute);font-size:14px}
+.drag svg{width:34px;height:42px;flex:none}
+.dl.sh{background:#25a35a;color:#fff}
+.dl.ghost2{background:none;color:var(--ink);border:2px solid var(--ink)}
+.dl{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:var(--bg);border:0;border-radius:999px;padding:14px 30px;font-size:18px;font-weight:600;min-height:48px}
 .err{margin-top:18px;background:#ffe3e3;color:#7a1015;border-radius:14px;padding:14px}
 </style>
 <button class="go" id="go" type="button" disabled>יצירת PDF</button>
@@ -95,7 +100,11 @@ body.over .drop{border-color:var(--coral);transform:scale(1.01)}
   <p>הקובץ מוכן</p>
   <div class="big" id="size"></div>
   <p id="info"></p>
-  <button class="dl" id="dl" type="button">הורדת ה-PDF</button>
+  <div class="acts">
+    <button class="dl sh" id="share" type="button" hidden><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="18" cy="5" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="6" cy="12" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="19" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4" stroke="currentColor" stroke-width="2"/></svg>שיתוף: וואטסאפ, תיקייה ועוד</button>
+    <button class="dl" id="dl" type="button">הורדת ה-PDF</button>
+  </div>
+  <div class="drag" id="drag" draggable="true" hidden><svg viewBox="0 0 34 42" aria-hidden="true"><path d="M2 2h20l10 10v28H2z" fill="#ff5a5f"/><path d="M22 2v10h10" fill="#c93d42"/><text x="17" y="32" font-size="9" font-weight="800" fill="#fff" text-anchor="middle" font-family="Rubik,Arial">PDF</text></svg><span>אפשר גם לגרור את הקובץ הזה ישירות לתיקייה או לחלון של וואטסאפ במחשב</span></div>
   <p id="dlmsg"></p>
 </section>
 <div class="err" id="err" hidden></div>
@@ -134,7 +143,7 @@ const LEVELS = [[2480,.85],[2100,.78],[1800,.7],[1500,.62],[1250,.55],[1000,.5],
 const A4 = [595.28, 841.89], M = 17;
 const PDFJS = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
 const $ = id => document.getElementById(id);
-let items = [], pdfBlob = null, pdfName = '', downloads = null, mcp = null;
+let items = [], pdfBlob = null, pdfUrl = '', pdfFile = null, pdfName = '', downloads = null, mcp = null;
 
 const mb = b => b < 1e6 ? Math.max(1, Math.round(b/1e3)) + ' ק״ב' : (b/1e6).toFixed(1) + ' מ״ב';
 const isHeic = f => /hei[cf]/i.test(f.type) || /\.hei[cf]$/i.test(f.name);
@@ -208,11 +217,15 @@ if (!matchMedia('(pointer:coarse)').matches) $('camBtn').hidden = true;
 $('reset').addEventListener('click', () => { $('camBtn').querySelector('span').textContent = 'צילום עמוד'; items = []; clearResult(); render(); });
 
 let depth = 0;
-addEventListener('dragenter', e => { e.preventDefault(); depth++; document.body.classList.add('over'); });
+let selfDrag = false;
+addEventListener('dragstart', e => { selfDrag = e.target.id === 'drag'; });
+addEventListener('dragend', () => { selfDrag = false; });
+addEventListener('dragenter', e => { e.preventDefault(); if (selfDrag) return; depth++; document.body.classList.add('over'); });
 addEventListener('dragleave', () => { if (--depth <= 0) { depth = 0; document.body.classList.remove('over'); } });
 addEventListener('dragover', e => e.preventDefault());
 addEventListener('drop', e => {
   e.preventDefault(); depth = 0; document.body.classList.remove('over');
+  if (selfDrag) return;
   const fs = e.dataTransfer.files;
   if (fs && fs.length) add(fs);
   else showErr(mcp ? 'גרירה ישירות מאתר הדרייב לא מעבירה את הקובץ עצמו. השתמשו בכפתור ״בחירה מ-Google Drive״, או גררו מתיקייה במחשב.' : 'גרירה ישירות מאתר של ענן לא מעבירה את הקובץ עצמו. הורידו אותו קודם, או גררו מתיקייה במחשב.');
@@ -304,6 +317,14 @@ function finish(blob, L){
   $('size').textContent = mb(blob.size);
   $('info').textContent = (P === 1 ? 'עמוד אחד' : P + ' עמודים') + ' · ' + (L ? 'כווץ אוטומטית כדי לעמוד במגבלה' : 'באיכות מלאה');
   $('dlmsg').textContent = '';
+  if (pdfUrl) URL.revokeObjectURL(pdfUrl);
+  pdfUrl = URL.createObjectURL(blob);
+  pdfFile = new File([blob], pdfName, {type: 'application/pdf'});
+  const top = !window.claude;
+  let can = false; try { can = top && !!navigator.canShare && navigator.canShare({files: [pdfFile]}); } catch (e) {}
+  $('share').hidden = !can;
+  $('dl').classList.toggle('ghost2', can);
+  $('drag').hidden = !(top && !matchMedia('(pointer:coarse)').matches);
   $('done').hidden = false; $('done').scrollIntoView({behavior: 'smooth', block: 'center'});
 }
 function showErr(t){ $('prog').hidden = true; $('err').textContent = t; $('err').hidden = false; }
@@ -321,6 +342,18 @@ $('dl').addEventListener('click', async () => {
   const a = document.createElement('a'); a.href = URL.createObjectURL(pdfBlob); a.download = pdfName;
   document.body.append(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+});
+
+$('share').addEventListener('click', async () => {
+  if (!pdfFile) return;
+  try { await navigator.share({files: [pdfFile], title: pdfName}); $('dlmsg').textContent = 'נשלח. בהצלחה בהגשה!'; }
+  catch (e) { if (e && e.name !== 'AbortError') $('dlmsg').textContent = 'השיתוף לא הצליח במכשיר הזה. אפשר להוריד את הקובץ ולשלוח אותו משם.'; }
+});
+$('drag').addEventListener('dragstart', e => {
+  if (!pdfUrl) return;
+  e.dataTransfer.effectAllowed = 'copy';
+  e.dataTransfer.setData('DownloadURL', 'application/pdf:' + pdfName + ':' + pdfUrl);
+  try { e.dataTransfer.items.add(pdfFile); } catch (er) {}
 });
 
 /* ---------- Google Drive ---------- */
