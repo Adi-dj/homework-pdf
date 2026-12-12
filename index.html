@@ -136,7 +136,7 @@ const PDFJS = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
 const $ = id => document.getElementById(id);
 let items = [], pdfBlob = null, pdfName = '', downloads = null, mcp = null;
 
-const mb = b => (b/1e6).toFixed(1) + ' מ״ב';
+const mb = b => b < 1e6 ? Math.max(1, Math.round(b/1e3)) + ' ק״ב' : (b/1e6).toFixed(1) + ' מ״ב';
 const isHeic = f => /hei[cf]/i.test(f.type) || /\.hei[cf]$/i.test(f.name);
 const isPdf = f => f.type === 'application/pdf' || /\.pdf$/i.test(f.name);
 const isImg = f => f.type.startsWith('image/') || isHeic(f);
