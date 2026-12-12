@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>מגישים שיעורי בית בכיף</title>
+<meta name="claude:search" content="כלי פשוט שמאחד תמונות וקובצי PDF של שיעורי בית לקובץ PDF אחד שלא עובר 20 מגה-בייט. מצלמים עמודים במצלמת הטלפון, בוחרים קבצים מהמכשיר או מהענן, גוררים קבצים, או בוחרים מ-Google Drive, ואז לוחצים על כפתור אחד והקובץ מכווץ אוטומטית ומוכן להורדה. עיצוב צהוב ושמח בסגנון מחברת. נקרא גם ממיר תמונות ל-PDF או מאחד PDF.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fffdf6,#14152b);--ink:light-dark(#1b1b3a,#f4f2ff);--sun:#ffd23f;--sunInk:#1b1b3a;--coral:#ff5a5f;--card:light-dark(#ffffff,#1e2040);--line:light-dark(#e7e2cf,#34375e);--mute:light-dark(#5b5b78,#b9b8d6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Rubik,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+button,input{font:inherit}button{cursor:pointer}
+button:focus-visible,label:focus-within,input:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--sun);color:var(--sunInk);padding:28px 16px 64px;background-image:repeating-linear-gradient(to bottom,transparent 0 31px,rgba(27,27,58,.12) 31px 32px)}
+header .in{max-width:760px;margin:0 auto;padding:0 16px}
+h1{font-size:clamp(32px,7vw,52px);line-height:1.05;margin:0 0 10px;font-weight:800}
+header p{margin:0;font-size:17px;max-width:34em}
+</style>
+<header><div class="in">
+  <h1>מגישים שיעורי בית בכיף</h1>
+  <p>מעלים תמונות וקובצי PDF, לוחצים על כפתור אחד, ומקבלים קובץ PDF אחד שמוכן להגשה, תמיד מתחת ל-20 מ״ב.</p>
+</div></header>
+
+<style>
+main{max-width:760px;margin:-40px auto 40px;padding:0 16px}
+.drop{display:block;background:var(--card);border:3px dashed var(--line);border-radius:22px;padding:30px 20px;text-align:center;transition:border-color .2s,transform .2s;box-shadow:0 10px 30px rgba(27,27,58,.08)}
+body.over .drop{border-color:var(--coral);transform:scale(1.01)}
+.drop input{position:absolute;opacity:0;width:1px;height:1px}
+.drop>svg{width:84px;height:84px;display:block;margin:0 auto 10px}
+.drop b{display:block;font-size:22px;margin-bottom:4px}
+.drop .sub{color:var(--mute)}
+.btns{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:16px}
+.pick{position:relative;display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:var(--bg);border:0;padding:12px 24px;border-radius:999px;font-weight:600;min-height:48px;cursor:pointer}
+.pick.cam{background:var(--coral);color:#fff}
+.pick.drv{background:none;color:var(--ink);border:2px solid var(--ink)}
+.pick svg{width:22px;height:22px;flex:none}
+.hint{margin:14px 0 0;font-size:14px;color:var(--mute)}
+</style>
+<main>
+<div class="drop" id="drop">
+  <svg viewBox="0 0 84 84" aria-hidden="true"><rect x="14" y="8" width="50" height="64" rx="6" fill="#ffd23f" stroke="currentColor" stroke-width="3"/><path d="M22 24h34M22 34h34M22 44h22" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="60" cy="60" r="16" fill="#ff5a5f"/><path d="M60 52v16M52 60h16" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>
+  <b>מצלמים, בוחרים או גוררים</b>
+  <span class="sub">תמונות וקובצי PDF, מהמכשיר או מהענן</span>
+  <div class="btns">
+    <label class="pick cam" id="camBtn"><input type="file" id="cam" accept="image/*" capture="environment"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>צילום עמוד</span></label>
+    <label class="pick"><input type="file" id="file" accept="image/*,.heic,.heif,application/pdf,.pdf" multiple><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h10l6 6v10H4z M14 4v6h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>בחירת קבצים</span></label>
+    <button class="pick drv" id="drvBtn" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8l6 11-4 7H6l-4-7z M8 3l6 11h8 M2 14h12l-6-11 M6 21l8-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span>בחירה מ-Google Drive</span></button>
+  </div>
+  <p class="hint" id="hint">בטלפון, ״בחירת קבצים״ פותח גם את Google Drive ו-iCloud. במחשב אפשר לגרור לכאן קבצים מכל תיקייה, כולל תיקיות דרייב, OneDrive ו-iCloud.</p>
+</div>
+
+<style>
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:22px 0 10px}
+.bar h2{font-size:20px;margin:0}
+.ghost{background:none;border:2px solid var(--line);color:var(--ink);border-radius:999px;padding:8px 16px;min-height:44px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px;padding:0;margin:0;list-style:none}
+.grid li{position:relative;aspect-ratio:3/4;border-radius:12px;overflow:hidden;background:var(--card);border:2px solid var(--line);display:grid;place-items:center;font-size:13px;color:var(--mute);text-align:center;padding:4px}
+.grid li.pdf{border-color:var(--coral)}
+.grid img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#fff}
+.grid em{position:absolute;top:6px;inset-inline-start:6px;background:var(--sun);color:var(--sunInk);font-style:normal;font-weight:800;border-radius:999px;min-width:26px;height:26px;display:grid;place-items:center;font-size:14px;z-index:1}
+.grid i{position:absolute;bottom:0;inset-inline:0;background:var(--coral);color:#fff;font-style:normal;font-weight:600;font-size:12px;padding:3px;z-index:1}
+</style>
+<section id="list" hidden>
+  <div class="bar"><h2 id="count"></h2><button class="ghost" id="reset" type="button">להתחיל מחדש</button></div>
+  <ol class="grid" id="grid"></ol>
+</section>
+
+<style>
+.go{display:block;width:100%;margin-top:22px;background:var(--coral);color:#fff;border:0;border-radius:18px;padding:18px;font-size:22px;font-weight:800;min-height:60px;box-shadow:0 6px 0 #c93d42;transition:transform .1s}
+.go:active{transform:translateY(3px);box-shadow:0 3px 0 #c93d42}
+.go:disabled{opacity:.45;cursor:default}
+.prog{margin-top:18px}
+.track{height:14px;border-radius:999px;background:var(--line);overflow:hidden}
+.fill{height:100%;width:0;background:var(--sun);transition:width .25s}
+.prog p{margin:8px 0 0;color:var(--mute)}
+.done{margin-top:22px;background:var(--card);border:3px solid var(--sun);border-radius:22px;padding:22px;text-align:center}
+.done .big{font-size:44px;font-weight:800;line-height:1.05;margin:4px 0}
+.done p{margin:4px 0;color:var(--mute)}
+.dl{display:inline-block;margin-top:14px;background:var(--ink);color:var(--bg);border:0;border-radius:999px;padding:14px 30px;font-size:18px;font-weight:600;min-height:48px}
+.err{margin-top:18px;background:#ffe3e3;color:#7a1015;border-radius:14px;padding:14px}
+</style>
+<button class="go" id="go" type="button" disabled>יצירת PDF</button>
+<div class="prog" id="prog" hidden><div class="track"><div class="fill" id="fill"></div></div><p id="status"></p></div>
+<section class="done" id="done" hidden>
+  <p>הקובץ מוכן</p>
+  <div class="big" id="size"></div>
+  <p id="info"></p>
+  <button class="dl" id="dl" type="button">הורדת ה-PDF</button>
+  <p id="dlmsg"></p>
+</section>
+<div class="err" id="err" hidden></div>
+</main>
+
+<style>
+.dlg{position:fixed;inset:0;background:rgba(10,10,30,.55);display:grid;place-items:center;padding:16px;z-index:10}
+.box{background:var(--card);color:var(--ink);border-radius:20px;width:min(560px,100%);max-height:88vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.box h3{margin:0;padding:18px 18px 8px;font-size:20px}
+.box form{display:flex;gap:8px;padding:0 18px 10px}
+.box form input{flex:1;font-size:16px;padding:10px 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
+.rows{overflow:auto;padding:0 10px;flex:1;min-height:120px}
+.rows label{display:flex;align-items:center;gap:10px;padding:10px 8px;border-radius:10px;cursor:pointer;min-height:44px}
+.rows label:hover{background:var(--bg)}
+.rows input{width:20px;height:20px;flex:none;accent-color:var(--coral)}
+.rows .nm{flex:1;overflow-wrap:anywhere}
+.rows small{color:var(--mute);flex:none}
+.rows p{color:var(--mute);padding:10px 8px;margin:0}
+.foot{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;padding:12px 18px;border-top:2px solid var(--line)}
+.foot .pick{padding:10px 22px}
+</style>
+<div class="dlg" id="dlg" hidden role="dialog" aria-modal="true" aria-labelledby="dlgT">
+  <div class="box">
+    <h3 id="dlgT">בחירה מ-Google Drive</h3>
+    <form id="dsearch"><input id="dq" type="search" placeholder="חיפוש לפי שם קובץ" aria-label="חיפוש בדרייב"><button class="ghost" type="submit">חיפוש</button></form>
+    <div class="rows" id="rows"></div>
+    <div class="foot"><button class="ghost" id="dClose" type="button">ביטול</button><button class="pick cam" id="dAdd" type="button" disabled>הוספה</button></div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+<script>
+{
+const LIMIT = 19500000; // מעט מתחת ל-20 מ״ב
+const LEVELS = [[2480,.85],[2100,.78],[1800,.7],[1500,.62],[1250,.55],[1000,.5],[820,.45],[680,.4],[560,.35]];
+const A4 = [595.28, 841.89], M = 17;
+const PDFJS = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
+const $ = id => document.getElementById(id);
+let items = [], pdfBlob = null, pdfName = '', downloads = null, mcp = null;
+
+const mb = b => (b/1e6).toFixed(1) + ' מ״ב';
+const isHeic = f => /hei[cf]/i.test(f.type) || /\.hei[cf]$/i.test(f.name);
+const isPdf = f => f.type === 'application/pdf' || /\.pdf$/i.test(f.name);
+const isImg = f => f.type.startsWith('image/') || isHeic(f);
+const pageCount = () => items.reduce((s, it) => s + (it.pages || 1), 0);
+
+function loadScript(src){ return new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.append(s); }); }
+let pdfjsP = null;
+function pdfjs(){
+  if (!pdfjsP) pdfjsP = loadScript(PDFJS + 'pdf.min.js').then(() => loadScript(PDFJS + 'pdf.worker.min.js')).then(() => { window.pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS + 'pdf.worker.min.js'; return window.pdfjsLib; });
+  return pdfjsP;
+}
+async function openPdf(it){
+  if (!it.doc) { const lib = await pdfjs(); it.doc = await lib.getDocument({data: it.bytes.slice(0)}).promise; }
+  return it.doc;
+}
+async function renderPage(doc, n, max){
+  const pg = await doc.getPage(n), v1 = pg.getViewport({scale:1});
+  const v = pg.getViewport({scale: max / Math.max(v1.width, v1.height)});
+  const c = document.createElement('canvas'); c.width = Math.round(v.width); c.height = Math.round(v.height);
+  const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height);
+  await pg.render({canvasContext: x, viewport: v}).promise;
+  return {c, w: v1.width, h: v1.height};
+}
+const toJpeg = (c, q) => new Promise(r => c.toBlob(r, 'image/jpeg', q)).then(b => b.arrayBuffer()).then(a => { c.width = c.height = 0; return new Uint8Array(a); });
+
+function render(){
+  $('list').hidden = !items.length;
+  $('go').disabled = !items.length;
+  const p = pageCount();
+  $('count').textContent = (items.length === 1 ? 'קובץ אחד' : items.length + ' קבצים') + ' · ' + (p === 1 ? 'עמוד אחד' : p + ' עמודים');
+  $('grid').innerHTML = '';
+  items.forEach((it, i) => {
+    const li = document.createElement('li');
+    const n = document.createElement('em'); n.textContent = i + 1;
+    if (it.thumb) { const img = new Image(); img.alt = ''; img.src = it.thumb; li.append(img); }
+    else li.append(document.createTextNode(it.pdf ? 'PDF' : isHeic(it.file) ? 'תמונת iPhone' : 'תמונה'));
+    if (it.pdf) { li.className = 'pdf'; const t = document.createElement('i'); t.textContent = 'PDF · ' + (it.pages === 1 ? 'עמוד אחד' : it.pages + ' עמ׳'); li.append(t); }
+    li.append(n); $('grid').append(li);
+  });
+}
+function clearResult(){ pdfBlob = null; $('done').hidden = true; $('err').hidden = true; $('prog').hidden = true; }
+
+async function add(list){
+  const fs = [...list].filter(f => isImg(f) || isPdf(f));
+  if (!fs.length) { if (list.length) showErr('אפשר להוסיף רק תמונות וקובצי PDF.'); return; }
+  clearResult();
+  for (const f of fs) {
+    if (isPdf(f)) {
+      const it = {file: f, pdf: true, pages: 0, bytes: new Uint8Array(await f.arrayBuffer())};
+      try {
+        const doc = await openPdf(it); it.pages = doc.numPages;
+        const r = await renderPage(doc, 1, 300);
+        it.thumb = URL.createObjectURL(await new Promise(ok => r.c.toBlob(ok, 'image/jpeg', .8)));
+        items.push(it);
+      } catch (e) { console.error(e); showErr('לא הצלחנו לפתוח את הקובץ ״' + f.name + '״. ייתכן שהוא מוגן בסיסמה או פגום.'); }
+    } else {
+      items.push({file: f, thumb: isHeic(f) ? '' : URL.createObjectURL(f)});
+    }
+    render();
+  }
+}
+
+$('file').addEventListener('change', e => { add(e.target.files); e.target.value = ''; });
+$('cam').addEventListener('change', async e => {
+  const n = items.length; await add(e.target.files); e.target.value = '';
+  if (items.length > n) $('camBtn').querySelector('span').textContent = 'צילום העמוד הבא';
+});
+if (!matchMedia('(pointer:coarse)').matches) $('camBtn').hidden = true;
+$('reset').addEventListener('click', () => { $('camBtn').querySelector('span').textContent = 'צילום עמוד'; items = []; clearResult(); render(); });
+
+let depth = 0;
+addEventListener('dragenter', e => { e.preventDefault(); depth++; document.body.classList.add('over'); });
+addEventListener('dragleave', () => { if (--depth <= 0) { depth = 0; document.body.classList.remove('over'); } });
+addEventListener('dragover', e => e.preventDefault());
+addEventListener('drop', e => {
+  e.preventDefault(); depth = 0; document.body.classList.remove('over');
+  const fs = e.dataTransfer.files;
+  if (fs && fs.length) add(fs);
+  else showErr(mcp ? 'גרירה ישירות מאתר הדרייב לא מעבירה את הקובץ עצמו. השתמשו בכפתור ״בחירה מ-Google Drive״, או גררו מתיקייה במחשב.' : 'גרירה ישירות מאתר של ענן לא מעבירה את הקובץ עצמו. הורידו אותו קודם, או גררו מתיקייה במחשב.');
+});
+
+function setProg(p, msg){ $('prog').hidden = false; $('fill').style.width = Math.round(p*100) + '%'; $('status').textContent = msg; }
+
+let heicLib = null;
+const decoded = new Map();
+async function decode(f){
+  if (decoded.has(f)) return decoded.get(f);
+  let src = f, bmp;
+  try { bmp = await createImageBitmap(src, {imageOrientation:'from-image'}); }
+  catch (e) {
+    if (!isHeic(f)) throw e;
+    if (!heicLib) heicLib = loadScript('https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js');
+    await heicLib;
+    let out = await window.heic2any({blob: f, toType: 'image/jpeg', quality: .92});
+    if (Array.isArray(out)) out = out[0];
+    src = out; bmp = await createImageBitmap(src, {imageOrientation:'from-image'});
+  }
+  bmp.close(); decoded.set(f, src); return src;
+}
+async function encodeImg(f, max, q){
+  const bmp = await createImageBitmap(await decode(f), {imageOrientation:'from-image'});
+  const s = Math.min(1, max / Math.max(bmp.width, bmp.height));
+  const w = Math.max(1, Math.round(bmp.width*s)), h = Math.max(1, Math.round(bmp.height*s));
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, w, h); x.drawImage(bmp, 0, 0, w, h); bmp.close();
+  return {data: await toJpeg(c, q), w, h};
+}
+async function placeImage(out, data, iw, ih, pw, ph, fill){
+  const img = await out.embedJpg(data);
+  if (fill) { out.addPage([pw, ph]).drawImage(img, {x: 0, y: 0, width: pw, height: ph}); return; }
+  const land = iw > ih, W = land ? A4[1] : A4[0], H = land ? A4[0] : A4[1];
+  const k = Math.min((W - 2*M) / iw, (H - 2*M) / ih), w = iw*k, h = ih*k;
+  out.addPage([W, H]).drawImage(img, {x: (W - w)/2, y: (H - h)/2, width: w, height: h});
+}
+
+async function build(L, step){
+  const {PDFDocument} = window.PDFLib, [max, q] = LEVELS[L];
+  const out = await PDFDocument.create();
+  let total = 0, done = 0, P = pageCount();
+  for (const it of items) {
+    if (it.pdf && L === 0) {
+      try {
+        const src = await PDFDocument.load(it.bytes, {ignoreEncryption: true});
+        (await out.copyPages(src, src.getPageIndices())).forEach(p => out.addPage(p));
+        total += it.bytes.length; done += it.pages; step(done/P); continue;
+      } catch (e) { console.warn('vector copy failed, rasterizing', e); }
+    }
+    if (it.pdf) {
+      const doc = await openPdf(it);
+      for (let n = 1; n <= doc.numPages; n++) {
+        const r = await renderPage(doc, n, max), data = await toJpeg(r.c, q);
+        await placeImage(out, data, 0, 0, r.w, r.h, true);
+        total += data.length; step(++done/P);
+        if (total > LIMIT && L < LEVELS.length - 1) return null;
+      }
+    } else {
+      const im = await encodeImg(it.file, max, q);
+      await placeImage(out, im.data, im.w, im.h);
+      total += im.data.length; step(++done/P);
+    }
+    if (total > LIMIT && L < LEVELS.length - 1) return null;
+  }
+  return new Blob([await out.save({useObjectStreams: true})], {type: 'application/pdf'});
+}
+
+$('go').addEventListener('click', async () => {
+  if (!items.length) return;
+  if (!window.PDFLib) { showErr('ספריית ה-PDF עדיין לא נטענה. נסו שוב בעוד רגע.'); return; }
+  $('go').disabled = true; clearResult();
+  try {
+    for (let L = 0; L < LEVELS.length; L++) {
+      const msg = L ? 'מכווצים עוד קצת כדי לעמוד ב-20 מ״ב… ' : 'מכינים את העמודים… ';
+      const blob = await build(L, p => setProg(p * .95, msg + Math.round(p*100) + '%'));
+      if (blob && (blob.size <= LIMIT || L === LEVELS.length - 1)) { finish(blob, L); return; }
+    }
+  } catch (e) { console.error(e); showErr('משהו השתבש בקריאת אחד הקבצים. נסו להסיר אותו או להעלות אותו שוב.'); }
+  finally { $('go').disabled = !items.length; }
+});
+
+function finish(blob, L){
+  pdfBlob = blob;
+  const d = new Date(), p = n => String(n).padStart(2, '0'), P = pageCount();
+  pdfName = 'שיעורי בית ' + d.getFullYear() + '-' + p(d.getMonth()+1) + '-' + p(d.getDate()) + '.pdf';
+  setProg(1, 'סיימנו!');
+  $('size').textContent = mb(blob.size);
+  $('info').textContent = (P === 1 ? 'עמוד אחד' : P + ' עמודים') + ' · ' + (L ? 'כווץ אוטומטית כדי לעמוד במגבלה' : 'באיכות מלאה');
+  $('dlmsg').textContent = '';
+  $('done').hidden = false; $('done').scrollIntoView({behavior: 'smooth', block: 'center'});
+}
+function showErr(t){ $('prog').hidden = true; $('err').textContent = t; $('err').hidden = false; }
+
+$('dl').addEventListener('click', async () => {
+  if (!pdfBlob) return;
+  if (downloads) {
+    try { await downloads.save({filename: pdfName, data: pdfBlob}); $('dlmsg').textContent = 'נשמר. בהצלחה בהגשה!'; }
+    catch (e) {
+      const c = e && e.code;
+      $('dlmsg').textContent = c === 'declined' ? 'ההורדה בוטלה. אפשר ללחוץ שוב.' : c === 'rate_limited' ? 'רגע אחד, ואז לחצו שוב.' : c === 'host_unavailable' ? 'כאן אי אפשר לשמור קבצים. פתחו את הדף בדפדפן או במחשב.' : 'לא הצלחנו לשמור. נסו שוב.';
+    }
+    return;
+  }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(pdfBlob); a.download = pdfName;
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+});
+
+/* ---------- Google Drive ---------- */
+const DRV = 'Google Drive';
+let found = [];
+function driveMsg(e){
+  const c = e && e.code;
+  if (c === 'needs_reauth') return 'צריך לחבר מחדש את Google Drive בהגדרות של Claude, תחת מחברים.';
+  if (c === 'server_not_connected' || c === 'selection_required') return 'Google Drive לא מחובר לחשבון ה-Claude שלכם. אפשר לחבר אותו בהגדרות של Claude, תחת מחברים.';
+  if (c === 'not_in_manifest' || c === 'approval_required') return 'לא ניתן אישור לגשת לדרייב. אפשר לנסות שוב ולאשר.';
+  if (c === 'blocked_by_policy') return 'הגישה לדרייב לא זמינה כאן.';
+  if (c === 'response_too_large') return 'הקובץ גדול מדי להבאה ישירה מהדרייב. הורידו אותו למכשיר והעלו עם ״בחירת קבצים״.';
+  if (c === 'server_unavailable' || c === 'upstream_error') return 'הדרייב לא ענה כרגע. נסו שוב בעוד רגע.';
+  return 'משהו השתבש מול הדרייב. נסו שוב.';
+}
+function rowsMsg(t){ $('rows').innerHTML = ''; const p = document.createElement('p'); p.textContent = t; $('rows').append(p); }
+async function driveSearch(){
+  rowsMsg('מחפשים…'); $('dAdd').disabled = true;
+  const t = $('dq').value.trim().replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+  let query = "(mimeType contains 'image/' or mimeType = 'application/pdf') and trashed = false";
+  if (t) query += " and title contains '" + t + "'";
+  try {
+    const input = {query, pageSize: 40, excludeContentSnippets: true};
+    if (!t) input.orderBy = 'modifiedTime desc';
+    const r = await mcp.callTool(DRV, 'search_files', input);
+    found = (r.payload && r.payload.files) || [];
+    $('rows').innerHTML = '';
+    if (!found.length) { rowsMsg('לא נמצאו תמונות או קובצי PDF.'); return; }
+    found.forEach((f, i) => {
+      const l = document.createElement('label'), cb = document.createElement('input'), nm = document.createElement('span'), sz = document.createElement('small');
+      cb.type = 'checkbox'; cb.value = i; cb.addEventListener('change', () => { $('dAdd').disabled = !$('rows').querySelector('input:checked'); });
+      nm.className = 'nm'; nm.textContent = String(f.title || 'ללא שם');
+      sz.textContent = (f.mimeType === 'application/pdf' ? 'PDF' : 'תמונה') + (f.fileSize ? ' · ' + mb(+f.fileSize) : '');
+      l.append(cb, nm, sz); $('rows').append(l);
+    });
+  } catch (e) { console.error(e); rowsMsg(driveMsg(e)); }
+}
+function findB64(v){
+  let best = '';
+  const walk = x => {
+    if (typeof x === 'string') { if (x.length > best.length && x.length > 40 && /^[A-Za-z0-9+/=_\-\s]+$/.test(x.slice(0, 200))) best = x; }
+    else if (x && typeof x === 'object') Object.values(x).forEach(walk);
+  };
+  walk(v); return best;
+}
+function b64bytes(s){
+  s = s.replace(/\s/g, '').replace(/-/g, '+').replace(/_/g, '/');
+  const bin = atob(s), u = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+  return u;
+}
+$('drvBtn').addEventListener('click', () => { $('dlg').hidden = false; $('dq').focus(); driveSearch(); });
+$('dsearch').addEventListener('submit', e => { e.preventDefault(); driveSearch(); });
+$('dClose').addEventListener('click', () => { $('dlg').hidden = true; });
+$('dlg').addEventListener('click', e => { if (e.target === $('dlg')) $('dlg').hidden = true; });
+addEventListener('keydown', e => { if (e.key === 'Escape') $('dlg').hidden = true; });
+$('dAdd').addEventListener('click', async () => {
+  const pick = [...$('rows').querySelectorAll('input:checked')].map(c => found[+c.value]);
+  $('dlg').hidden = true; clearResult();
+  const got = [], bad = [];
+  for (let i = 0; i < pick.length; i++) {
+    const f = pick[i];
+    setProg(i / pick.length, 'מביאים מהדרייב… ' + (i+1) + ' מתוך ' + pick.length);
+    try {
+      const r = await mcp.callTool(DRV, 'download_file_content', {fileId: String(f.id)});
+      const s = findB64(r.payload) || findB64(r.content);
+      if (!s) throw {code: 'empty'};
+      got.push(new File([b64bytes(s)], String(f.title || 'file'), {type: String(f.mimeType || '')}));
+    } catch (e) { console.error(e); bad.push(String(f.title || '') + ': ' + driveMsg(e)); }
+  }
+  $('prog').hidden = true;
+  if (got.length) await add(got);
+  if (bad.length) showErr('לא הצלחנו להביא: ' + bad.join(' · '));
+});
+
+if (window.claude && window.claude.use) {
+  window.claude.use('downloads').then(d => { downloads = d; }).catch(() => {});
+  window.claude.use('mcp').then(m => {
+    mcp = m; if (!m) return;
+    $('drvBtn').hidden = false;
+    $('hint').textContent = 'בטלפון, ״בחירת קבצים״ פותח גם את Google Drive ו-iCloud. במחשב אפשר לגרור לכאן קבצים מכל תיקייה, או לבחור ישירות מ-Google Drive.';
+  }).catch(() => {});
+}
+}
+</script>
+</body>
+</html>
